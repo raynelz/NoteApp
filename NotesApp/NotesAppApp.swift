@@ -10,12 +10,9 @@ import SwiftData
 
 @main
 struct NotesAppApp: App {
-    var sharedModelContainer: ModelContainer = {
-        let schema = Schema([
-            Item.self,
-        ])
+    let sharedModelContainer: ModelContainer = {
+        let schema = Schema([Note.self])
         let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
-
         do {
             return try ModelContainer(for: schema, configurations: [modelConfiguration])
         } catch {
@@ -26,6 +23,7 @@ struct NotesAppApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .environment(NotesViewModel(modelContext: sharedModelContainer.mainContext))
         }
         .modelContainer(sharedModelContainer)
     }
